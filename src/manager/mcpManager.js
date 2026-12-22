@@ -39,16 +39,16 @@ export class MCPManager {
 
     }
 
-    getServer(name) {
+    // getServer(name) {
 
-        const client = this.client.get(name);
+    //     const client = this.client.get(name);
 
-        if (!client) {
-            throw new Error(`Server ${name} not found`);
-        }
+    //     if (!client) {
+    //         throw new Error(`Server ${name} not found`);
+    //     }
 
-        return client;
-    }
+    //     return client;
+    // }
 
 
     getServers() {
@@ -88,7 +88,7 @@ export class MCPManager {
         const serverName = qualifiedName.slice(0, separator);
         const toolName = qualifiedName.slice(separator + 2);
 
-        const client = this.getServer(serverName);
+        const client = this.client.get(serverName);
 
         return client.callTool(toolName, args);
     }
